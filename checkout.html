@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>السلة - إتمام الطلب</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body { 
+      font-family: 'Cairo', 'Tahoma', sans-serif; 
+      direction: rtl; 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    /* شريط التنقل */
+    nav {
+      background: rgba(68, 68, 68, 0.95);
+      display: flex;
+      justify-content: center;
+      padding: 20px 0;
+      position: relative;
+      margin-bottom: 30px;
+      backdrop-filter: blur(15px);
+      border-radius: 15px;
+      animation: fadeInDown 1s ease-out;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 25px;
+      font-weight: bold;
+      transition: all 0.4s ease;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+    }
+
+    nav a:hover {
+      background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+    }
+
+    .cart-icon {
+      position: absolute;
+      left: 25px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.4s ease;
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
+      font-weight: bold;
+    }
+
+    .cart-icon:hover {
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 1s ease-out 0.3s both;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-top: 40px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      animation: fadeInUp 1s ease-out 0.6s both;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cart-section {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      padding: 30px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cart-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .cart-section:hover::before {
+      transform: scaleX(1);
+    }
+
+    .form-section {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      padding: 30px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(45deg, #4ecdc4, #45b7d1);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .form-section:hover::before {
+      transform: scaleX(1);
+    }
+
+    .item { 
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      margin-bottom: 20px;
+      border-radius: 20px;
+      padding: 25px;
+      position: relative;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      background: rgba(255, 255, 255, 1);
+    }
+
+    .remove-btn { 
+      position: absolute; 
+      top: 20px; 
+      left: 20px; 
+      background: linear-gradient(45deg, #e53935, #c62828);
+      color: white; 
+      border: none; 
+      padding: 10px 15px; 
+      border-radius: 25px; 
+      cursor: pointer;
+      transition: all 0.4s ease;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(229, 57, 53, 0.3);
+    }
+
+    .remove-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(229, 57, 53, 0.4);
+    }
+
+    .item p {
+      margin: 12px 0;
+      color: #333;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .item strong {
+      color: #222;
+      font-weight: bold;
+    }
+
+    .item label {
+      display: block;
+      margin: 15px 0 8px 0;
+      color: #555;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .item select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      color: #333;
+    }
+
+    .item select:focus {
+      outline: none;
+      border-color: #4ecdc4;
+      box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .order-summary { 
+      background: linear-gradient(45deg, #4CAF50, #45a049, #388e3c);
+      color: white;
+      font-weight: bold;
+      margin: 25px 0;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      font-size: 1.3rem;
+      box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+      animation: pulse 2s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .order-summary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), transparent);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .order-summary span {
+      position: relative;
+      z-index: 2;
+    }
+
+    form { 
+      background: transparent;
+      padding: 0;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      color: #333;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group:focus-within label {
+      color: #4ecdc4;
+      transform: translateY(-2px);
+    }
+
+    input, textarea, select { 
+      width: 100%; 
+      padding: 15px 20px; 
+      margin: 5px 0; 
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 1rem;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+      color: #333;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #4ecdc4;
+      box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button { 
+      background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+      color: white; 
+      padding: 18px 40px; 
+      border: none; 
+      border-radius: 50px; 
+      cursor: pointer;
+      font-size: 1.2rem;
+      font-weight: bold;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+      width: 100%;
+      margin-top: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    button:hover::before {
+      left: 100%;
+    }
+
+    button:hover { 
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(255, 107, 107, 0.4);
+    }
+
+    .empty-cart {
+      text-align: center;
+      color: #666;
+      font-size: 1.3rem;
+      padding: 60px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* الانيميشن */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.02);
+      }
+    }
+
+    /* تحسين التجاوب */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      h1, h2 {
+        font-size: 2rem;
+      }
+
+      .cart-section, .form-section {
+        padding: 25px;
+      }
+
+      nav a {
+        margin: 0 15px;
+        font-size: 1rem;
+        padding: 10px 15px;
+      }
+
+      .cart-icon {
+        left: 15px;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+
+      .item {
+        padding: 20px;
+      }
+
+      .order-summary {
+        padding: 20px;
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+
+      .item {
+        padding: 15px;
+      }
+
+      input, textarea, select {
+        padding: 12px 15px;
+      }
+
+      button {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+      }
+
+      .empty-cart {
+        padding: 40px 20px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="products.html">تسوق</a>
+    <a href="checkout.html" class="cart-icon">🛒 السلة (<span id="cartCount">0</span>)</a>
+  </nav>
+
+  <h1>🛒 السلة</h1>
+
+  <div class="container">
+    <div class="cart-section">
+      <h2>المنتجات المختارة</h2>
+      <div id="cart-items"></div>
+      <div class="order-summary">
+        الإجمالي: <span id="total">0</span> ج.م
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h2>معلومات العميل</h2>
+      <form id="orderForm">
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" name="name" required placeholder="أدخل اسمك الكامل">
+        </div>
+
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="tel" name="phone" required placeholder="أدخل رقم هاتفك">
+        </div>
+
+        <div class="form-group">
+          <label>العنوان التفصيلي</label>
+          <textarea name="address" required rows="3" placeholder="أدخل عنوانك التفصيلي"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>اللون المفضل (اختياري)</label>
+          <select name="preferredColor">
+            <option value="">اختر اللون المفضل</option>
+            <option value="أحمر">أحمر</option>
+            <option value="أزرق">أزرق</option>
+            <option value="أخضر">أخضر</option>
+            <option value="أصفر">أصفر</option>
+            <option value="أسود">أسود</option>
+            <option value="أبيض">أبيض</option>
+            <option value="رمادي">رمادي</option>
+            <option value="بني">بني</option>
+            <option value="وردي">وردي</option>
+            <option value="برتقالي">برتقالي</option>
+            <option value="بنفسجي">بنفسجي</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>المقاس المفضل (اختياري)</label>
+          <select name="preferredSize">
+            <option value="">اختر المقاس المفضل</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+            <option value="XXXL">XXXL</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>ملاحظات إضافية (اختياري)</label>
+          <textarea name="notes" rows="3" placeholder="أضف أي ملاحظات أو طلبات خاصة"></textarea>
+        </div>
+
+        <button type="submit">إرسال الطلب 🚀</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const endpoint = 'https://script.google.com/macros/s/AKfycbyIpEhOZ2b7q3kqZBMT5k8n7NBqwfdzpTewFxt5f0Pg0UgyEkNuFAPDkdMY5YptqALf/exec';
+
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const cartDiv = document.getElementById('cart-items');
+    const totalSpan = document.getElementById('total');
+
+    // تحديث عدد المنتجات في السلة
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      document.getElementById('cartCount').textContent = cart.length;
+    }
+
+    // تحديث العداد عند تحميل الصفحة
+    updateCartCount();
+
+    function renderCart() {
+      cartDiv.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartDiv.innerHTML = '<div class="empty-cart">السلة فارغة 😕<br><br>اذهب لتسوق بعض المنتجات الرائعة!</div>';
+        totalSpan.innerText = '0';
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'item';
+
+        // دعم أكثر من مقاس/لون مفصول بفواصل
+        const sizes = item["الحجم"]?.split(',').map(s => s.trim()) || [item["الحجم"]];
+        const colors = item["اللون"]?.split(',').map(c => c.trim()) || [item["اللون"]];
+
+        div.innerHTML = `
+          <button class="remove-btn" onclick="removeItem(${index})">🗑️ حذف</button>
+          <p><strong>${item["اسم المنتج"]}</strong></p>
+          <p>السعر: ${item["السعر"]} ج.م</p>
+
+          <label>اختر المقاس:</label>
+          <select id="size-${index}">
+            ${sizes.map(size => `<option value="${size}">${size}</option>`).join('')}
+          </select>
+
+          <label>اختر اللون:</label>
+          <select id="color-${index}">
+            ${colors.map(color => `<option value="${color}">${color}</option>`).join('')}
+          </select>
+        `;
+
+        cartDiv.appendChild(div);
+        total += Number(item["السعر"]);
+      });
+
+      totalSpan.innerText = total;
+    }
+
+    function removeItem(index) {
+      if (confirm("هل أنت متأكد من حذف هذا المنتج؟")) {
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+        updateCartCount(); // تحديث العداد بعد الحذف
+      }
+    }
+
+    renderCart();
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert("السلة فارغة! لا يمكن إرسال الطلب.");
+        return;
+      }
+
+      const formData = new FormData(e.target);
+      const total = cart.reduce((sum, item) => sum + Number(item["السعر"]), 0);
+
+      const detailedProducts = cart.map((p, i) => {
+        const size = document.getElementById(`size-${i}`).value;
+        const color = document.getElementById(`color-${i}`).value;
+        return `${p["اسم المنتج"]} - ${p["السعر"]}ج - مقاس: ${size} - لون: ${color}`;
+      });
+
+      const order = {
+        name: formData.get('name'),
+        phone: formData.get('phone'),
+        address: formData.get('address'),
+        preferredColor: formData.get('preferredColor'),
+        preferredSize: formData.get('preferredSize'),
+        notes: formData.get('notes'),
+        products: detailedProducts,
+        total: total
+      };
+
+      fetch(endpoint, {
+        method: 'POST',
+        body: JSON.stringify(order)
+      })
+      .then(res => res.json())
+      .then(res => {
+        if (res.success) {
+          alert('✅ تم إرسال الطلب بنجاح');
+          localStorage.removeItem('cart');
+          window.location.href = 'thankyou.html';
+        } else {
+          alert('❌ حدث خطأ أثناء إرسال الطلب');
+        }
+      })
+      .catch(err => {
+        alert('⚠️ فشل الاتصال بالخادم: ' + err);
+      });
+    });
+
+    // إضافة تأثير التمرير
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 100) {
+        nav.style.background = 'rgba(68, 68, 68, 0.98)';
+      } else {
+        nav.style.background = 'rgba(68, 68, 68, 0.95)';
+      }
+    });
+  </script>
+</body>
+</html> 

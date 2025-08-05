@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>شكراً لك</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tahoma', sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      direction: rtl;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .thankyou-container {
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .thankyou-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 60px 40px;
+      border-radius: 25px;
+      display: inline-block;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .thankyou-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(45deg, #4CAF50, #45a049);
+      animation: slideIn 1s ease-out 0.5s both;
+    }
+
+    .success-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      animation: bounce 1s ease-out 0.3s both;
+      display: block;
+    }
+
+    h1 {
+      color: #4CAF50;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      font-weight: 800;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 1s ease-out 0.6s both;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin: 20px 0;
+      color: #666;
+      line-height: 1.8;
+      animation: fadeInUp 1s ease-out 0.9s both;
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s ease-out 1.2s both;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(76, 175, 80, 0.1);
+      padding: 10px 20px;
+      border-radius: 20px;
+      color: #4CAF50;
+      font-weight: bold;
+    }
+
+    .feature-icon {
+      font-size: 1.2rem;
+    }
+
+    .home-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 40px;
+      background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 1s ease-out 1.5s both;
+    }
+
+    .home-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .home-btn:hover::before {
+      left: 100%;
+    }
+
+    .home-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(255, 107, 107, 0.4);
+    }
+
+    .contact-info {
+      margin-top: 30px;
+      padding: 20px;
+      background: rgba(102, 126, 234, 0.1);
+      border-radius: 15px;
+      animation: fadeInUp 1s ease-out 1.8s both;
+    }
+
+    .contact-info h3 {
+      color: #667eea;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-info p {
+      color: #666;
+      font-size: 1rem;
+      margin: 5px 0;
+    }
+
+    .whatsapp-link {
+      color: #25d366;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .whatsapp-link:hover {
+      color: #128c7e;
+      text-shadow: 0 0 10px rgba(37, 211, 102, 0.3);
+    }
+
+    /* الانيميشن */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0% {
+        transform: scale(0);
+      }
+      50% {
+        transform: scale(1.2);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 0.3;
+      }
+      50% {
+        opacity: 0.6;
+      }
+    }
+
+    /* تحسين التجاوب */
+    @media (max-width: 768px) {
+      .thankyou-box {
+        padding: 40px 30px;
+        margin: 0 10px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      p {
+        font-size: 1.1rem;
+      }
+
+      .features {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .home-btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .thankyou-box {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+
+      .success-icon {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="thankyou-container">
+    <div class="thankyou-box">
+      <div class="success-icon">✅</div>
+      <h1>شكراً لك!</h1>
+      <p>تم إرسال طلبك بنجاح. سنتواصل معك في أقرب وقت لتأكيد الطلب والتوصيل.</p>
+      
+      <div class="features">
+        <div class="feature">
+          <span class="feature-icon">📞</span>
+          <span>تأكيد سريع</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🚚</span>
+          <span>توصيل سريع</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">💎</span>
+          <span>جودة عالية</span>
+        </div>
+      </div>
+
+      <div class="contact-info">
+        <h3>📞 للتواصل المباشر</h3>
+        <p>ابراهيم مبروك الديب</p>
+        <p>📱 <a href="https://wa.me/201558905021" class="whatsapp-link" target="_blank">01558905021</a></p>
+      </div>
+
+      <a href="index.html" class="home-btn">العودة للرئيسية 🏠</a>
+    </div>
+  </div>
+
+</body>
+</html> 

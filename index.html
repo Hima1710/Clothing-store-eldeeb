@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الرئيسية - متجر الملابس</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tahoma', sans-serif;
+      direction: rtl;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.9);
+      color: white;
+      padding: 25px;
+      text-align: center;
+      backdrop-filter: blur(15px);
+      animation: fadeInDown 1s ease-out;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 800;
+    }
+
+    nav {
+      background: rgba(68, 68, 68, 0.95);
+      display: flex;
+      justify-content: center;
+      padding: 20px 0;
+      position: relative;
+      backdrop-filter: blur(15px);
+      animation: fadeInUp 1s ease-out 0.3s both;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 25px;
+      font-weight: bold;
+      transition: all 0.4s ease;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+    }
+
+    nav a:hover {
+      background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+    }
+
+    .cart-icon {
+      position: absolute;
+      left: 25px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.4s ease;
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
+      font-weight: bold;
+    }
+
+    .cart-icon:hover {
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                  url('https://i.pinimg.com/originals/89/57/94/89579480085297267.jpg') center/cover no-repeat;
+      height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255, 107, 107, 0.2), rgba(78, 205, 196, 0.2));
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease-out 0.6s both;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 25px;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+      background: linear-gradient(45deg, #fff, #f0f0f0, #e0e0e0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      line-height: 1.6;
+    }
+
+    .start-btn {
+      margin-top: 40px;
+      background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+      color: white;
+      padding: 20px 50px;
+      border: none;
+      font-size: 1.2rem;
+      border-radius: 60px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+      display: inline-block;
+      font-weight: bold;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .start-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .start-btn:hover::before {
+      left: 100%;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(255, 107, 107, 0.4);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+      padding: 80px 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      padding: 40px 30px;
+      text-align: center;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      animation: fadeInUp 1s ease-out both;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .feature-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .feature-card:nth-child(1) { animation-delay: 0.3s; }
+    .feature-card:nth-child(2) { animation-delay: 0.6s; }
+    .feature-card:nth-child(3) { animation-delay: 0.9s; }
+
+    .feature-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .feature-icon {
+      font-size: 4rem;
+      margin-bottom: 25px;
+      display: block;
+      transition: all 0.4s ease;
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .feature-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .feature-card p {
+      color: #666;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    .about {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('https://i.pinimg.com/originals/14/84/78/14847873765003982.jpg') center/cover no-repeat;
+      margin: 60px 20px;
+      border-radius: 30px;
+      animation: fadeInUp 1s ease-out 1.2s both;
+      backdrop-filter: blur(15px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .about-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .about h2 {
+      font-size: 3rem;
+      margin-bottom: 30px;
+      color: white;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+      font-weight: 800;
+    }
+
+    .about p {
+      font-size: 1.3rem;
+      color: #f0f0f0;
+      line-height: 1.8;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .fashion-section {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                  url('https://i.pinimg.com/originals/16/88/91/1688918605430937.jpg') center/cover no-repeat;
+      padding: 80px 20px;
+      margin: 60px 20px;
+      border-radius: 30px;
+      text-align: center;
+      color: white;
+      animation: fadeInUp 1s ease-out 1.5s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fashion-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .fashion-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .fashion-section h2 {
+      font-size: 3rem;
+      margin-bottom: 25px;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+      font-weight: 800;
+    }
+
+    .fashion-section p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .store-section {
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                  url('https://i.pinimg.com/originals/57/69/53/576953402304884144.jpg') center/cover no-repeat;
+      padding: 80px 20px;
+      margin: 60px 20px;
+      border-radius: 30px;
+      text-align: center;
+      color: white;
+      animation: fadeInUp 1s ease-out 1.8s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .store-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .store-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .store-section h2 {
+      font-size: 3rem;
+      margin-bottom: 25px;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+      font-weight: 800;
+    }
+
+    .store-section p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .clothing-section {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                  url('https://i.pinimg.com/originals/48/39/25/483925922469679523.jpg') center/cover no-repeat;
+      padding: 80px 20px;
+      margin: 60px 20px;
+      border-radius: 30px;
+      text-align: center;
+      color: white;
+      animation: fadeInUp 1s ease-out 2.1s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .clothing-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .clothing-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .clothing-section h2 {
+      font-size: 3rem;
+      margin-bottom: 25px;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+      font-weight: 800;
+    }
+
+    .clothing-section p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .contact-banner {
+      background: linear-gradient(45deg, #25d366, #128c7e, #075e54);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      margin: 60px 20px;
+      border-radius: 30px;
+      box-shadow: 0 15px 35px rgba(37, 211, 102, 0.3);
+      animation: fadeInUp 1s ease-out 2.4s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), transparent);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .contact-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-banner h2 {
+      font-size: 3rem;
+      margin-bottom: 25px;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+      font-weight: 800;
+    }
+
+    .contact-banner p {
+      font-size: 1.3rem;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    .whatsapp-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 20px 40px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .developer-info {
+      background: linear-gradient(45deg, #667eea, #764ba2, #667eea);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      margin: 60px 20px;
+      border-radius: 30px;
+      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+      animation: fadeInUp 1s ease-out 2.7s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .developer-info::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), transparent);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .developer-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .developer-info h3 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .developer-info p {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+
+    .developer-info .phone {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ff6b6b;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.9);
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 60px;
+      backdrop-filter: blur(15px);
+      animation: fadeInUp 1s ease-out 3s both;
+      border-top: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* الانيميشن */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 0.3;
+      }
+      50% {
+        opacity: 0.6;
+      }
+    }
+
+    /* تحسين التجاوب */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      header h1 {
+        font-size: 2.5rem;
+      }
+      
+      nav a {
+        margin: 0 15px;
+        font-size: 1rem;
+        padding: 10px 15px;
+      }
+      
+      .cart-icon {
+        left: 15px;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+
+      .about h2, .fashion-section h2, .store-section h2, .clothing-section h2, .contact-banner h2 {
+        font-size: 2.5rem;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 60px 20px;
+      }
+
+      .feature-card {
+        padding: 30px 20px;
+      }
+
+      .hero {
+        height: 500px;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+      }
+
+      .start-btn {
+        padding: 15px 40px;
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .about h2, .fashion-section h2, .store-section h2, .clothing-section h2, .contact-banner h2 {
+        font-size: 2rem;
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+      }
+
+      .feature-card p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🧥 متجر الأناقة</h1>
+    <p>أحدث تشكيلات الملابس الرجالي والحريمي</p>
+  </header>
+
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="products.html">تسوق</a>
+    <a href="checkout.html" class="cart-icon">🛒 السلة (<span id="cartCount">0</span>)</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>مرحبًا بك في متجر الأناقة</h1>
+      <p>اكتشف تشكيلتنا المميزة من الملابس العصرية</p>
+      <a href="products.html" class="start-btn">تسوق الآن 🛍️</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <div class="feature-icon">🚚</div>
+      <h3>توصيل سريع</h3>
+      <p>نوفر خدمة توصيل سريعة لجميع أنحاء مصر مع ضمان وصول طلبك في الوقت المحدد</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💎</div>
+      <h3>جودة عالية</h3>
+      <p>نختار لك أفضل الخامات والتصاميم لضمان الراحة والأناقة في كل قطعة</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💰</div>
+      <h3>أسعار تنافسية</h3>
+      <p>نوفر لك أفضل الأسعار مع ضمان الجودة العالية في جميع منتجاتنا</p>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-content">
+      <h2>من نحن؟</h2>
+      <p>نحن متجر ملابس متخصص في تقديم أفضل الخامات وأحدث الصيحات بأسعار تنافسية، مع خدمة توصيل سريعة لكل أنحاء مصر 🇪🇬</p>
+    </div>
+  </section>
+
+  <section class="fashion-section">
+    <div class="fashion-content">
+      <h2>أحدث الصيحات</h2>
+      <p>اكتشف تشكيلتنا المميزة من الملابس العصرية التي تناسب جميع الأذواق والمناسبات</p>
+    </div>
+  </section>
+
+  <section class="store-section">
+    <div class="store-content">
+      <h2>تجربة تسوق فريدة</h2>
+      <p>نوفر لك تجربة تسوق مريحة وسهلة مع خدمة عملاء متميزة وتوصيل سريع</p>
+    </div>
+  </section>
+
+  <section class="clothing-section">
+    <div class="clothing-content">
+      <h2>جودة عالية</h2>
+      <p>نختار لك أفضل الخامات والتصاميم لضمان الراحة والأناقة في كل قطعة</p>
+    </div>
+  </section>
+
+  <section class="contact-banner">
+    <div class="contact-content">
+      <h2>تواصل معنا على الواتساب</h2>
+      <p>للاستفسارات والطلبات الخاصة، يمكنك التواصل معنا مباشرة على الواتساب</p>
+      <a href="https://wa.me/201558905021" class="whatsapp-btn" target="_blank">
+        💬 تواصل معنا على الواتساب
+      </a>
+    </div>
+  </section>
+
+  <section class="developer-info">
+    <div class="developer-content">
+      <h3>👨‍💻 المطور</h3>
+      <p><strong>ابراهيم مبروك الديب</strong></p>
+      <p class="phone">📞 01558905021</p>
+      <p>للتطوير والتصميم والبرمجة</p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 - جميع الحقوق محفوظة لمتجر الأناقة
+  </footer>
+
+  <script>
+    // تحديث عدد المنتجات في السلة
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      document.getElementById('cartCount').textContent = cart.length;
+    }
+
+    // تحديث العداد عند تحميل الصفحة
+    updateCartCount();
+
+    // إضافة تأثير التمرير
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 100) {
+        nav.style.background = 'rgba(68, 68, 68, 0.98)';
+      } else {
+        nav.style.background = 'rgba(68, 68, 68, 0.95)';
+      }
+    });
+
+    // إضافة تأثير التمرير للبطاقات
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // مراقبة جميع البطاقات
+    document.querySelectorAll('.feature-card').forEach(card => {
+      observer.observe(card);
+    });
+
+    // إضافة تأثير التمرير للأقسام
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.2 });
+
+    // مراقبة جميع الأقسام
+    document.querySelectorAll('.about, .fashion-section, .store-section, .clothing-section, .contact-banner, .developer-info').forEach(section => {
+      sectionObserver.observe(section);
+    });
+  </script>
+
+</body>
+</html> 

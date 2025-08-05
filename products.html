@@ -1,0 +1,260 @@
+<!-- هذا هو ملف products.html -->
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>المنتجات</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body { 
+      font-family: 'Cairo', sans-serif; 
+      direction: rtl; 
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('https://i.pinimg.com/originals/48/39/25/483925922469679523.jpg') center/cover no-repeat fixed;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* شريط التنقل */
+    nav {
+      background: rgba(68, 68, 68, 0.9);
+      display: flex;
+      justify-content: center;
+      padding: 15px 0;
+      position: relative;
+      margin-bottom: 30px;
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      padding: 8px 16px;
+      border-radius: 25px;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .cart-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .cart-icon:hover {
+      transform: translateY(-50%) scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 1s ease-out 0.3s both;
+    }
+
+    #products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .product { 
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: fadeInUp 1s ease-out both;
+    }
+
+    .product:nth-child(1) { animation-delay: 0.1s; }
+    .product:nth-child(2) { animation-delay: 0.2s; }
+    .product:nth-child(3) { animation-delay: 0.3s; }
+    .product:nth-child(4) { animation-delay: 0.4s; }
+    .product:nth-child(5) { animation-delay: 0.5s; }
+    .product:nth-child(6) { animation-delay: 0.6s; }
+
+    .product:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      background: rgba(255, 255, 255, 1);
+    }
+
+    .product img { 
+      width: 100%; 
+      height: 250px; 
+      object-fit: cover; 
+      border-radius: 15px;
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .product:hover img {
+      transform: scale(1.05);
+    }
+
+    .product h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .product p {
+      color: #666;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    /* الانيميشن */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* تحسين التجاوب */
+    @media (max-width: 768px) {
+      #products {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 10px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      nav a {
+        margin: 0 10px;
+        font-size: 14px;
+      }
+
+      .cart-icon {
+        left: 10px;
+        padding: 8px 15px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #products {
+        grid-template-columns: 1fr;
+      }
+
+      .product {
+        margin: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="products.html">تسوق</a>
+    <a href="checkout.html" class="cart-icon">🛒 السلة (<span id="cartCount">0</span>)</a>
+  </nav>
+
+  <h1>🛍️ المنتجات</h1>
+  <div id="products"></div>
+
+  <script>
+    const endpoint = 'https://script.google.com/macros/s/AKfycbyIpEhOZ2b7q3kqZBMT5k8n7NBqwfdzpTewFxt5f0Pg0UgyEkNuFAPDkdMY5YptqALf/exec';
+
+    // تحديث عدد المنتجات في السلة
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      document.getElementById('cartCount').textContent = cart.length;
+    }
+
+    // تحديث العداد عند تحميل الصفحة
+    updateCartCount();
+
+    fetch(endpoint)
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById('products');
+        data.forEach((item, index) => {
+          const product = document.createElement('div');
+          product.className = 'product';
+          product.style.animationDelay = `${(index + 1) * 0.1}s`;
+          
+          product.onclick = () => {
+            localStorage.setItem('selectedProduct', JSON.stringify(item));
+            window.location.href = 'product.html';
+          };
+
+          const image = item["الصور (1)"] || 'https://via.placeholder.com/300x200';
+          product.innerHTML = `
+            <img src="${image}" alt="صورة المنتج">
+            <h3>${item["اسم المنتج"]}</h3>
+            <p>السعر: ${item["السعر"]} ج.م</p>
+          `;
+          container.appendChild(product);
+        });
+      })
+      .catch(error => {
+        console.error('Error fetching products:', error);
+        document.getElementById('products').innerHTML = '<p style="text-align: center; color: white; font-size: 1.2rem;">جاري تحميل المنتجات...</p>';
+      });
+
+    // إضافة تأثير التمرير
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 100) {
+        nav.style.background = 'rgba(68, 68, 68, 0.95)';
+      } else {
+        nav.style.background = 'rgba(68, 68, 68, 0.9)';
+      }
+    });
+  </script>
+</body>
+</html> 
